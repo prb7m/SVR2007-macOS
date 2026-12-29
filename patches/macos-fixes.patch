@@ -1,0 +1,21 @@
+diff --git a/cmake/native_renderer.cmake b/cmake/native_renderer.cmake
+--- a/cmake/native_renderer.cmake
++++ b/cmake/native_renderer.cmake
+@@ -76,6 +76,6 @@ if(WIN32)
+     set(SVR_DXC "${SVR_XENOS_DIR}/thirdparty/dxc-bin/bin/x64/dxc.exe")
+ elseif(APPLE)
+-    set(SVR_DXC "${SVR_XENOS_DIR}/thirdparty/dxc-bin/bin/x64/dxc-macos")
++    set(SVR_DXC "${SVR_XENOS_DIR}/thirdparty/dxc-bin/bin/arm64/dxc-macos")
+ else()
+     set(SVR_DXC "${SVR_XENOS_DIR}/thirdparty/dxc-bin/bin/x64/dxc-linux")
+ endif()
+@@ -274,7 +274,7 @@ function(svr_add_native_renderer target)
+     # SvR's addresses for the D3D functions re:Blue's hooks name (D3DDevice_Clear -> sub_...).
+     set_source_files_properties(${SVR_NATIVE_SOURCES} PROPERTIES
+         COMPILE_OPTIONS "-include;${SVR_NATIVE_ROOT}/src/native/svr_d3d_names.h")
+-    target_link_libraries(${target} PRIVATE plume svr_native_thirdparty rex::o1heap)
++    target_link_libraries(${target} PRIVATE plume svr_native_thirdparty rex::o1heap iconv)
+     # Linker map: names recompiled functions in crash stacks.
+-    target_link_options(${target} PRIVATE "-Wl,/MAP:${CMAKE_BINARY_DIR}/svr2007.map")
++    target_link_options(${target} PRIVATE "-Wl,-map,${CMAKE_BINARY_DIR}/svr2007.map")
+ endfunction()

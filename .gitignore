@@ -1,0 +1,4 @@
+*.iso
+*.apk
+*.pak
+.DS_Store
